@@ -1,0 +1,36 @@
+# --- Global Settings (Required for Bitnami Charts) ---
+global:
+  imagePullSecrets: []
+
+# --- Kafka Configuration ---
+fullnameOverride: "kafka"
+
+image:
+  registry: docker.io
+  repository: bitnamilegacy/kafka
+  tag: 3.4.0-debian-11-r6
+  pullSecrets: []  # Explicitly defined to prevent template crash
+config: |
+  log.message.timestamp.type=LogAppendTime
+  zookeeper.connect=kafka-zookeeper
+resources:
+  limits:
+    memory: 2Gi
+    cpu: 500m
+  requests:
+    memory: 1Gi
+    cpu: 300m
+
+# --- Zookeeper Sub-chart Configuration ---
+zookeeper:
+  enabled: true
+  
+  image:
+    registry: docker.io
+    repository: bitnamilegacy/zookeeper
+    tag: 3.8.1-debian-11-r6
+    pullSecrets: []  # Explicitly defined to prevent template crash
+
+  # Disable this to prevent the "nil pointer" error on the second image
+  volumePermissions:
+    enabled: false

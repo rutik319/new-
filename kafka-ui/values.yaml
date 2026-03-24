@@ -1,0 +1,22 @@
+configuration:
+  micronaut:
+    security:
+      enabled: false
+  akhq:
+    connections:
+      kafka-cluster:
+        properties:
+          bootstrap.servers: "kafka-0.kafka-headless.test.svc.cluster.local:9092"
+          security.protocol: PLAINTEXT
+          request.timeout.ms: 30000
+resources:
+  limits:
+    cpu: 100m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+livenessProbe:
+  enabled: false
+readinessProbe:
+  enabled: false
